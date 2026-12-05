@@ -1,0 +1,2014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Absar College of Arts and Science</title>
+<link rel="icon" href="aa.jpeg"  
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --deep: #0d1f3c;
+    --gold: #1fb5a6;
+    --gold-light: #7fe8dc;
+    --gold-pale: #d4f7f2;
+    --cream: #f7fbfa;
+    --white: #ffffff;
+    --text: #2b1a3a;
+    --muted: #6b5a78;
+    --heading: #7a1f4d;
+    --border: rgba(31,181,166,0.25);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── TOPBAR ── */
+  .topbar {
+    background: var(--navy);
+    color: rgba(255,255,255,0.75);
+    font-size: 0.78rem;
+    padding: 8px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    letter-spacing: 0.03em;
+  }
+  .topbar span { display: flex; align-items: center; gap: 6px; }
+  .topbar a { color: var(--gold-light); text-decoration: none; }
+
+  /* ── NAVBAR ── */
+  nav {
+    background: black;
+    box-shadow: 0 2px 20px rgba(10,22,40,0.1);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    height: 76px;
+  }
+  .logo-wrap { display: flex; align-items: center; gap: 14px; }
+  .logo-icon {
+    width: 54px; height: 54px;
+    background: linear-gradient(135deg, var(--navy), var(--deep));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    border: 3px solid var(--gold);
+    box-shadow: 0 0 0 4px rgba(31,181,166,0.15);
+  }
+  .logo-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color:white;
+    line-height: 1.2;
+  }
+  .logo-text p {
+    font-size: 0.7rem;
+    color: var(--gold);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    color: white;
+    font-size: 0.88rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    position: relative;
+    padding-bottom: 4px;
+    transition: color 0.3s;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0;
+    width: 0; height: 2px;
+    background: #ffd166;
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    background: var(--gold);
+    color: var(--navy) !important;
+    padding: 10px 22px;
+    border-radius: 4px;
+    font-weight: 600 !important;
+    transition: background 0.3s, transform 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--gold-light) !important; transform: translateY(-1px); }
+  .nav-cta::after { display: none !important; }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    height: 92vh;
+    min-height: 600px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: url('collegeimage.png');
+    background-size:cover;
+  }
+  .hero-bg::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(120deg, rgba(10,22,40,0.62) 0%, rgba(13,38,87,0.50) 50%, rgba(10,22,40,0.42) 100%);
+  }
+  .hero-pattern {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle at 20% 50%, rgba(31,181,166,0.08) 0%, transparent 50%),
+                      radial-gradient(circle at 80% 20%, rgba(31,181,166,0.06) 0%, transparent 40%);
+  }
+  /* Animated circles */
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(31,181,166,0.2);
+    animation: orb-pulse 6s ease-in-out infinite;
+  }
+  .hero-orb:nth-child(1) { width: 300px; height: 300px; right: 10%; top: 10%; animation-delay: 0s; }
+  .hero-orb:nth-child(2) { width: 500px; height: 500px; right: 5%; top: -10%; animation-delay: 2s; opacity: 0.5; }
+  .hero-orb:nth-child(3) { width: 200px; height: 200px; right: 15%; top: 15%; animation-delay: 4s; opacity: 0.3; }
+  @keyframes orb-pulse {
+    0%, 100% { transform: scale(1); opacity: 0.3; }
+    50% { transform: scale(1.05); opacity: 0.6; }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+    width: 100%;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(31,181,166,0.15);
+    border: 1px solid rgba(31,181,166,0.4);
+    color: var(--gold-light);
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    animation: fade-up 0.8s ease forwards;
+  }
+  .hero h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 6vw, 5.2rem);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 8px;
+    animation: fade-up 0.9s ease forwards 0.1s both;
+  }
+  .hero h2 em {
+    font-style: italic;
+    color: #ffd166;
+  }
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    color: #bff5ee;
+    margin-bottom: 20px;
+    font-style: italic;
+    animation: fade-up 1s ease forwards 0.2s both;
+  }
+  .hero-desc {
+    max-width: 560px;
+    color: rgba(255,255,255,0.6);
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 40px;
+    animation: fade-up 1s ease forwards 0.3s both;
+  }
+  .hero-btns {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    animation: fade-up 1s ease forwards 0.4s both;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy);
+    padding: 14px 32px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: all 0.3s;
+    box-shadow: 0 4px 20px rgba(31,181,166,0.35);
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(31,181,166,0.45); }
+  .btn-outline {
+    border: 2px solid rgba(255,255,255,0.4);
+    color: var(--white);
+    padding: 14px 32px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold-light); }
+
+  .hero-stats {
+    position: absolute;
+    bottom: 40px;
+    left: 70%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 0;
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    overflow: hidden;
+    z-index: 2;
+  }
+  .stat-item {
+    padding: 10px 10px 10px 10px;
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.1);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #ffd166;
+    display: block;
+  }
+  .stat-label {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 90px 40px; }
+  .section-header { text-align: center; margin-bottom: 60px; }
+  .section-tag {
+    display: inline-block;
+    color: var(--gold);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--heading);
+    line-height: 1.2;
+  }
+  .section-title em { font-style: italic; color: #d6336c; }
+  .section-line {
+    width: 60px; height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    margin: 18px auto 0;
+    border-radius: 2px;
+  }
+  .container { max-width: 1200px; margin: 0 auto; }
+
+  /* ── ANNOUNCEMENTS TICKER ── */
+  .ticker-wrap {
+    background: var(--navy);
+    padding: 12px 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+  }
+  .ticker-label {
+    background: var(--gold);
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 0.75rem;
+    padding: 4px 16px;
+    white-space: nowrap;
+    margin-right: 20px;
+    letter-spacing: 0.06em;
+    flex-shrink: 0;
+    z-index: 1;
+  }
+  .ticker-track {
+    display: flex;
+    animation: ticker 30s linear infinite;
+    gap: 60px;
+    white-space: nowrap;
+  }
+  .ticker-track span {
+    color: rgba(255,255,255,0.8);
+    font-size: 0.82rem;
+  }
+  .ticker-track span::before { content: '✦'; color: var(--gold); margin-right: 12px; }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .about-images {
+    position: relative;
+    height: 520px;
+  }
+  .about-img-main {
+    position: absolute;
+    top: 0; left: 0;
+    width: 72%;
+    height: 78%;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(10,22,40,0.18);
+  }
+  .about-img-main img { width: 100%; height: 100%; object-fit: cover; }
+  .about-img-2 {
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 52%;
+    height: 52%;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(10,22,40,0.18);
+    border: 5px solid var(--cream);
+  }
+  .about-img-2 img { width: 100%; height: 100%; object-fit: cover; }
+  .about-badge-float {
+    position: absolute;
+    bottom: 100px; left: -20px;
+    background: var(--gold);
+    color: var(--navy);
+    padding: 14px 20px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(31,181,166,0.3);
+  }
+  .about-badge-float strong { display: block; font-size: 1.8rem; font-family: 'Playfair Display', serif; line-height: 1; }
+  .about-badge-float small { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; }
+
+  .about-content .section-tag { text-align: left; }
+  .about-content .section-title { text-align: left; }
+  .about-content .section-line { margin-left: 0; }
+  .about-text {
+    margin-top: 20px;
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 0.96rem;
+  }
+  .about-values {
+    margin-top: 30px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .value-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .value-icon {
+    width: 38px; height: 38px;
+    background: rgba(31,181,166,0.12);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+    color: var(--gold);
+  }
+  .value-item h4 { font-size: 0.9rem; font-weight: 600; color: var(--heading); margin-bottom: 2px; }
+  .value-item p { font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
+
+  /* ── PROGRAMS ── */
+  .programs-section { background: var(--navy); }
+  .programs-section .section-title { color: var(--white); }
+  .programs-section .section-tag { color: var(--gold-light); }
+  .programs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .program-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(31,181,166,0.15);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.35s, box-shadow 0.35s;
+    cursor: pointer;
+  }
+  .program-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,0.3); }
+  .program-img {
+    height: 200px;
+    overflow: hidden;
+    position: relative;
+  }
+  .program-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
+  .program-card:hover .program-img img { transform: scale(1.06); }
+  .program-img-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(0deg, rgba(10,22,40,0.7) 0%, transparent 60%);
+  }
+  .program-body { padding: 24px; }
+  .program-level {
+    background: rgba(31,181,166,0.15);
+    color: var(--gold-light);
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 3px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: inline-block;
+  }
+  .program-body h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    color: var(--white);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+  .program-body p { color: rgba(255,255,255,0.55); font-size: 0.85rem; line-height: 1.7; }
+  .program-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .program-age { font-size: 0.8rem; color: rgba(255,255,255,0.4); }
+  .program-arrow {
+    color: var(--gold);
+    font-size: 1.2rem;
+    transition: transform 0.3s;
+  }
+  .program-card:hover .program-arrow { transform: translateX(4px); }
+
+  /* ── FACILITIES ── */
+  .facilities-section { background: var(--white); }
+  .facilities-bento {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: 240px 240px;
+    gap: 16px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .fac-card {
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+  }
+  .fac-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+  .fac-card:hover img { transform: scale(1.06); }
+  .fac-card:nth-child(1) { grid-column: 1 / 3; }
+  .fac-card:nth-child(4) { grid-column: 3 / 5; }
+  .fac-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(0deg, rgba(10,22,40,0.75) 0%, rgba(10,22,40,0.1) 60%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 20px;
+    transition: background 0.3s;
+  }
+  .fac-card:hover .fac-overlay { background: linear-gradient(0deg, rgba(10,22,40,0.85) 0%, rgba(10,22,40,0.2) 60%); }
+  .fac-icon { font-size: 1.5rem; margin-bottom: 6px; }
+  .fac-overlay h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--white);
+    font-size: 1.1rem;
+    margin-bottom: 4px;
+  }
+  .fac-overlay p { color: rgba(255,255,255,0.65); font-size: 0.78rem; line-height: 1.5; }
+
+  /* ── ACHIEVEMENTS ── */
+  .achievements-section { background: var(--cream); }
+  .achiev-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .achiev-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 36px 28px;
+    text-align: center;
+    box-shadow: 0 4px 24px rgba(10,22,40,0.07);
+    border-bottom: 4px solid transparent;
+    transition: all 0.35s;
+    position: relative;
+    overflow: hidden;
+  }
+  .achiev-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    transform: scaleX(0);
+    transition: transform 0.4s;
+  }
+  .achiev-card:hover::before { transform: scaleX(1); }
+  .achiev-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(10,22,40,0.12); }
+  .achiev-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.2rem;
+    font-weight: 900;
+    color: var(--heading);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .achiev-num span { color: var(--gold); }
+  .achiev-card h4 { font-size: 0.95rem; font-weight: 600; color: var(--heading); margin-bottom: 8px; }
+  .achiev-card p { font-size: 0.8rem; color: var(--muted); line-height: 1.6; }
+
+  /* ── GALLERY ── */
+  .gallery-section { background: var(--navy); overflow: hidden; }
+  .gallery-section .section-title { color: var(--white); }
+  .gallery-scroll {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    padding-bottom: 12px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--gold) rgba(255,255,255,0.1);
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .gallery-scroll::-webkit-scrollbar { height: 4px; }
+  .gallery-scroll::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); border-radius: 2px; }
+  .gallery-scroll::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+  .gallery-item {
+    flex-shrink: 0;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+  }
+  .gallery-item:nth-child(odd) { width: 300px; height: 220px; }
+  .gallery-item:nth-child(even) { width: 260px; height: 220px; }
+  .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+  .gallery-item:hover img { transform: scale(1.08); }
+  .gallery-item-overlay {
+    position: absolute; inset: 0;
+    background: rgba(10,22,40,0.5);
+    opacity: 0;
+    transition: opacity 0.3s;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem;
+  }
+  .gallery-item:hover .gallery-item-overlay { opacity: 1; }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials-section { background: var(--cream); }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .testi-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 32px;
+    box-shadow: 0 4px 20px rgba(10,22,40,0.07);
+    transition: transform 0.3s;
+    position: relative;
+  }
+  .testi-card::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    color: var(--gold);
+    opacity: 0.15;
+    position: absolute;
+    top: 10px; left: 20px;
+    line-height: 1;
+  }
+  .testi-card:hover { transform: translateY(-4px); }
+  .testi-text {
+    font-style: italic;
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 0.92rem;
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 1;
+  }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar {
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid var(--gold);
+  }
+  .testi-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .testi-name { font-weight: 600; font-size: 0.9rem; color: var(--heading); }
+  .testi-role { font-size: 0.75rem; color: var(--muted); }
+  .testi-stars { color: var(--gold); font-size: 0.8rem; margin-bottom: 2px; }
+
+  /* ── FACULTY ── */
+  .faculty-section { background: var(--white); }
+  .faculty-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .faculty-card {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(10,22,40,0.08);
+    transition: transform 0.35s;
+  }
+  .faculty-card:hover { transform: translateY(-5px); }
+  .faculty-img {
+    height: 240px;
+    overflow: hidden;
+    position: relative;
+  }
+  .faculty-img img { width: 100%; height: 100%; object-fit: cover; object-position: center top; transition: transform 0.5s; }
+  .faculty-card:hover .faculty-img img { transform: scale(1.05); }
+  .faculty-info { padding: 20px; background: var(--white); }
+  .faculty-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--heading);
+    margin-bottom: 4px;
+  }
+  .faculty-subject { font-size: 0.78rem; color: #d6336c; font-weight: 600; margin-bottom: 6px; }
+  .faculty-exp { font-size: 0.78rem; color: var(--muted); }
+
+  /* ── ADMISSION ── */
+  .admission-section {
+    background: linear-gradient(135deg, var(--navy) 0%, #0d2657 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .admission-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url('https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=1600&q=60') center/cover no-repeat;
+    opacity: 0.07;
+  }
+  .admission-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .admission-content .section-title { color: var(--white); text-align: left; }
+  .admission-content .section-tag { text-align: left; color: var(--gold-light); }
+  .admission-content .section-line { margin-left: 0; }
+  .admission-content p { color: #d9efec; margin-top: 18px; line-height: 1.8; font-size: 0.95rem; }
+  .steps-list { margin-top: 28px; display: flex; flex-direction: column; gap: 16px; }
+  .step-item { display: flex; gap: 16px; align-items: flex-start; }
+  .step-num {
+    width: 36px; height: 36px;
+    background: var(--gold);
+    color: var(--navy);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+  .step-item h4 { color: var(--white); font-size: 0.92rem; margin-bottom: 2px; }
+  .step-item p { color: rgba(255,255,255,0.5); font-size: 0.82rem; }
+
+  .admission-form-box {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  }
+  .form-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--heading);
+    margin-bottom: 24px;
+  }
+  .form-group { margin-bottom: 16px; }
+  .form-group label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-bottom: 6px; letter-spacing: 0.04em; }
+  .form-group input, .form-group select {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid #e0e6ee;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .form-group input:focus, .form-group select:focus { border-color: var(--gold); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .btn-form {
+    width: 100%;
+    background: var(--navy);
+    color: var(--white);
+    border: none;
+    padding: 14px;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.3s;
+    font-family: 'DM Sans', sans-serif;
+    letter-spacing: 0.04em;
+    margin-top: 8px;
+  }
+  .btn-form:hover { background: var(--gold); color: var(--navy); }
+
+  /* ── NEWS ── */
+  .news-section { background: var(--cream); }
+  .news-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .news-card {
+    background: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(10,22,40,0.07);
+    transition: transform 0.3s;
+  }
+  .news-card:hover { transform: translateY(-4px); }
+  .news-img { height: 220px; overflow: hidden; }
+  .news-card:nth-child(1) .news-img { height: 280px; }
+  .news-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+  .news-card:hover .news-img img { transform: scale(1.06); }
+  .news-body { padding: 22px; }
+  .news-tag {
+    background: rgba(31,181,166,0.12);
+    color: var(--gold);
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 3px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    display: inline-block;
+    margin-bottom: 10px;
+  }
+  .news-body h3 { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--heading); margin-bottom: 8px; line-height: 1.4; }
+  .news-body p { font-size: 0.82rem; color: var(--muted); line-height: 1.7; }
+  .news-date { font-size: 0.75rem; color: var(--muted); margin-top: 12px; }
+
+  /* ── MAP / CONTACT ── */
+  .contact-section { background: var(--white); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .contact-info h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--heading);
+    margin-bottom: 20px;
+  }
+  .contact-list { list-style: none; display: flex; flex-direction: column; gap: 18px; }
+  .contact-list li {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .c-icon {
+    width: 42px; height: 42px;
+    background: rgba(31,181,166,0.1);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    color: var(--gold);
+  }
+  .c-label { font-size: 0.75rem; color: var(--muted); font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 2px; }
+  .c-value { font-size: 0.92rem; color: var(--heading); font-weight: 500; }
+  .map-box {
+    height: 360px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(10,22,40,0.12);
+  }
+  .map-box iframe { width: 100%; height: 100%; border: none; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.65);
+    padding: 70px 40px 30px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 50px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-bottom: 50px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .footer-brand { }
+  .footer-logo { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+  .footer-logo-icon {
+    width: 46px; height: 46px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+  }
+  .footer-logo h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--white);
+    font-size: 0.95rem;
+    line-height: 1.3;
+  }
+  .footer-brand p { font-size: 0.84rem; line-height: 1.8; margin-bottom: 20px; }
+  .footer-social { display: flex; gap: 10px; }
+  .social-btn {
+    width: 36px; height: 36px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem;
+    transition: background 0.3s;
+    cursor: pointer;
+    text-decoration: none;
+    color: rgba(255,255,255,0.7);
+  }
+  .social-btn:hover { background: var(--gold); color: var(--navy); }
+  .footer-col h4 {
+    color: var(--white);
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 18px;
+    position: relative;
+    padding-bottom: 10px;
+  }
+  .footer-col h4::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0;
+    width: 28px; height: 2px;
+    background: var(--gold);
+    border-radius: 1px;
+  }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links li a {
+    color: rgba(255,255,255,0.55);
+    text-decoration: none;
+    font-size: 0.84rem;
+    transition: color 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .footer-links li a:hover { color: var(--gold-light); }
+  .footer-links li a::before { content: '›'; color: var(--gold); font-size: 1.1rem; }
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 28px auto 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.35);
+  }
+  .footer-bottom a { color: var(--gold); text-decoration: none; }
+
+  /* ── COLLEGE STRIP ── */
+  .cbse-strip {
+    background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+    padding: 14px 40px;
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: 0.08em;
+  }
+
+  /* ── SCROLL UP ── */
+  #scrollUp {
+    position: fixed;
+    bottom: 30px; right: 30px;
+    width: 44px; height: 44px;
+    background: var(--gold);
+    color: var(--navy);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(31,181,166,0.4);
+    z-index: 9999;
+    transition: transform 0.2s;
+    text-decoration: none;
+  }
+  #scrollUp:hover { transform: scale(1.1) translateY(-2px); }
+
+  /* Responsive */
+  @media(max-width:900px){
+    .about-grid, .admission-grid, .contact-grid { grid-template-columns: 1fr; }
+    .programs-grid, .faculty-grid, .achiev-grid { grid-template-columns: repeat(2,1fr); }
+    .news-grid, .facilities-bento { grid-template-columns: 1fr 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    nav { padding: 0 20px; }
+    .nav-links { gap: 16px; }
+    section { padding: 60px 24px; }
+    .hero-stats { display: none; }
+    .facilities-bento { grid-template-rows: auto; }
+    .fac-card:nth-child(1), .fac-card:nth-child(4) { grid-column: auto; }
+  }
+
+  /* ── LANDING ANIMATION OVERLAY ── */
+  #landing-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #0a1628;
+    overflow: hidden;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+  }
+  #landing-overlay.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .lo-bg-particles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .lo-particle {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(31,181,166,0.4), transparent);
+    animation: lo-float linear infinite;
+  }
+  @keyframes lo-float {
+    0% { transform: translateY(110vh) scale(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 0.6; }
+    100% { transform: translateY(-20vh) scale(1); opacity: 0; }
+  }
+  .lo-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(31,181,166,0.15);
+    animation: lo-ring-pulse 4s ease-in-out infinite;
+  }
+  @keyframes lo-ring-pulse {
+    0%, 100% { transform: scale(1); opacity: 0.2; }
+    50% { transform: scale(1.08); opacity: 0.5; }
+  }
+
+  .lo-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    animation: lo-content-in 1s ease 0.3s both;
+  }
+  @keyframes lo-content-in {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .lo-logo-wrap {
+    width: 110px; height: 110px;
+    border-radius: 50%;
+    border: 3px solid var(--gold);
+    box-shadow: 0 0 0 8px rgba(31,181,166,0.1), 0 0 40px rgba(31,181,166,0.3);
+    overflow: hidden;
+    margin-bottom: 28px;
+    animation: lo-logo-spin 0.8s ease 0.5s both;
+  }
+  @keyframes lo-logo-spin {
+    from { opacity: 0; transform: scale(0.5) rotate(-15deg); }
+    to { opacity: 1; transform: scale(1) rotate(0deg); }
+  }
+  .lo-logo-wrap img {
+    width: 100%; height: 100%; object-fit: cover;
+  }
+  .lo-school-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 4vw, 2.8rem);
+    font-weight: 900;
+    color: #fff;
+    text-align: center;
+    line-height: 1.2;
+    margin-bottom: 6px;
+    animation: lo-text-in 0.7s ease 0.8s both;
+  }
+  @keyframes lo-text-in {
+    from { opacity: 0; letter-spacing: 0.5em; }
+    to { opacity: 1; letter-spacing: normal; }
+  }
+  .lo-school-name span { color: #ffd166; }
+  .lo-tagline {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    animation: lo-text-in 0.7s ease 1.1s both;
+  }
+
+  /* Progress bar */
+  .lo-progress-wrap {
+    width: 260px;
+    height: 2px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 14px;
+    animation: lo-fade-in 0.5s ease 1.3s both;
+  }
+  @keyframes lo-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  .lo-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), #f5e6bb);
+    border-radius: 2px;
+    width: 0%;
+    animation: lo-progress 2.2s cubic-bezier(0.25,0.46,0.45,0.94) 1.5s forwards;
+  }
+  @keyframes lo-progress {
+    0% { width: 0%; }
+    60% { width: 75%; }
+    100% { width: 100%; }
+  }
+  .lo-loading-text {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    animation: lo-fade-in 0.5s ease 1.4s both;
+  }
+
+  /* Animated stars/sparkles */
+  .lo-sparkle {
+    position: absolute;
+    width: 4px; height: 4px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: lo-sparkle-anim ease-in-out infinite;
+  }
+  @keyframes lo-sparkle-anim {
+    0%, 100% { transform: scale(0); opacity: 0; }
+    50% { transform: scale(1); opacity: 1; }
+  }
+
+  /* NEET badge that flies in */
+  .lo-neet-badge {
+    margin-top: 30px;
+    display: flex;
+    gap: 12px;
+    animation: lo-fade-in 0.6s ease 2s both;
+  }
+  .lo-badge-pill {
+    background: rgba(31,181,166,0.12);
+    border: 1px solid rgba(31,181,166,0.35);
+    color: var(--gold-light);
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    animation: lo-badge-bounce 0.5s ease both;
+  }
+  .lo-badge-pill:nth-child(1) { animation-delay: 2.1s; }
+  .lo-badge-pill:nth-child(2) { animation-delay: 2.3s; }
+  .lo-badge-pill:nth-child(3) { animation-delay: 2.5s; }
+  @keyframes lo-badge-bounce {
+    from { opacity: 0; transform: scale(0.7) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+</style>
+</head>
+<body>
+
+
+<!-- ══ LANDING ANIMATION OVERLAY ══ -->
+<div id="landing-overlay">
+  <!-- Background rings -->
+  <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
+    <div class="lo-ring" style="width:350px;height:350px;animation-delay:0s;"></div>
+    <div class="lo-ring" style="width:550px;height:550px;animation-delay:1s;"></div>
+    <div class="lo-ring" style="width:750px;height:750px;animation-delay:2s;"></div>
+  </div>
+  <!-- Floating particles -->
+  <div class="lo-bg-particles" id="lo-particles"></div>
+
+  <!-- Main content -->
+  <div class="lo-content">
+    <div class="lo-logo-wrap">
+      <img src="aa.jpeg">  </div>
+    <div class="lo-school-name">Absar College<br><span>of Arts and Science</span></div>
+    <div class="lo-tagline">Autonomous Excellence · Est. 2006 · Ramanathapuram</div>
+    <div class="lo-progress-wrap">
+      <div class="lo-progress-bar" id="lo-bar"></div>
+    </div>
+    <div class="lo-loading-text">Preparing your experience...</div>
+    <div class="lo-neet-badge">
+      <div class="lo-badge-pill">⭐ Excellence</div>
+      <div class="lo-badge-pill">🎓 UGC Recognised</div>
+      <div class="lo-badge-pill">🌟 Est. 2006</div>
+    </div>
+  </div>
+</div>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <span>📍 Ramanathapuram, Tamil Nadu, India &nbsp;|&nbsp; ✉ info@absarcollege.edu.in</span>
+  <span>📞 <a href="tel:+914522345678">+91 452 234 5678</a> &nbsp;|&nbsp; Approved by UGC · Affiliated to Affiliating University</span>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo-wrap">
+    <div class="logo-icon" style="background:none;border:none;box-shadow:none;padding:0;overflow:hidden;"><img src="aa.jpeg" alt="Absar College Logo" style="width:54px;height:54px;object-fit:contain;border-radius:50%;"></div>
+    <div class="logo-text">
+      <h1>Absar College of Arts and Science</h1>
+      <p>Affiliated to University · Est. 2006</p>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#facilities">Facilities</a></li>
+    <li><a href="#faculty">Faculty</a></li>
+    <li><a href="#news">News</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#admission" class="nav-cta">Apply Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-pattern"></div>
+    <div class="hero-orb"></div>
+    <div class="hero-orb"></div>
+    <div class="hero-orb"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">⭐ Arts &amp; Science College · Ramanathapuram</div>
+    <h2>Inspiring <em>Minds,</em><br>Shaping <em>Futures</em></h2>
+    <p class="hero-subtitle">Where Knowledge Meets Opportunity</p>
+    <p class="hero-desc">Absar College of Arts and Science is a premier higher-education institution offering undergraduate, postgraduate and research programmes that build knowledge, character and career-ready skills.</p>
+    <div class="hero-btns">
+      <a href="#admission" class="btn-primary">Apply for Admission 2026–27</a>
+      <a href="#about" class="btn-outline">Discover More →</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item"><span class="stat-num">3000+</span><span class="stat-label">Students</span></div>
+    <div class="stat-item"><span class="stat-num">150+</span><span class="stat-label">Faculty</span></div>
+    <div class="stat-item"><span class="stat-num">95%</span><span class="stat-label">Placement</span></div>
+    <div class="stat-item"><span class="stat-num">20+</span><span class="stat-label">Years Legacy</span></div>
+  </div>
+</section>
+
+<!-- ANNOUNCEMENT TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-label">📢 ANNOUNCEMENTS</div>
+  <div class="ticker-track">
+    <span>UG &amp; PG Admissions Open for 2026–2027 – Apply Now!</span>
+    <span>College Day Celebration – Register Today</span>
+    <span>University Examination Results: 95% Pass with Distinction</span>
+    <span>Inter-College Science Meet Winners – Congratulations!</span>
+    <span>New Computer Science &amp; AI Lab inaugurated – Enrol for Workshops</span>
+    <span>Annual Sports Meet – Register for your events</span>
+    <span>UG &amp; PG Admissions Open for 2026–2027 – Apply Now!</span>
+    <span>College Day Celebration – Register Today</span>
+    <span>University Examination Results: 95% Pass with Distinction</span>
+    <span>Inter-College Science Meet Winners – Congratulations!</span>
+    <span>New Computer Science &amp; AI Lab inaugurated – Enrol for Workshops</span>
+    <span>Annual Sports Meet – Register for your events</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" style="background:var(--cream);">
+  <div class="about-grid">
+    <div class="about-images">
+      <div class="about-img-main">
+        <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=900&q=80" alt="College campus">
+      </div>
+      <div class="about-img-2">
+        <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=600&q=80" alt="Students learning">
+      </div>
+      <div class="about-badge-float">
+        <strong>20+</strong>
+        <small>Years of<br>Excellence</small>
+      </div>
+    </div>
+    <div class="about-content">
+      <div class="section-tag">Who We Are</div>
+      <h2 class="section-title">Shaping <em>Scholars</em><br>Since 2006</h2>
+      <div class="section-line" style="margin-left:0"></div>
+      <p class="about-text">Absar College of Arts and Science, Ramanathapuram, Tamil Nadu, is dedicated to higher education that balances academic excellence with research, character development, creativity and social responsibility.</p>
+      <p class="about-text" style="margin-top:12px;">Our college blends modern pedagogy with time-honoured values, creating an environment where every student thrives, discovers their potential and is prepared for a career and for life.</p>
+      <div class="about-values">
+        <div class="value-item">
+          <div class="value-icon">🎯</div>
+          <div><h4>Academic Excellence</h4><p>Rigorous university curriculum with value-added courses</p></div>
+        </div>
+        <div class="value-item">
+          <div class="value-icon">🌟</div>
+          <div><h4>Holistic Development</h4><p>NCC, NSS, sports, arts and clubs for every student</p></div>
+        </div>
+        <div class="value-item">
+          <div class="value-icon">🤝</div>
+          <div><h4>Values & Ethics</h4><p>Building citizens of character, integrity, and compassion</p></div>
+        </div>
+        <div class="value-item">
+          <div class="value-icon">🌍</div>
+          <div><h4>Global Perspective</h4><p>Preparing students for a diverse and interconnected world</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COLLEGE STRIP -->
+<div class="cbse-strip">
+  🏆 ARTS &amp; SCIENCE COLLEGE &nbsp;·&nbsp; UG · PG · M.PHIL · PH.D &nbsp;·&nbsp; RECOGNISED BY UGC, GOVT. OF INDIA
+</div>
+
+<!-- PROGRAMS -->
+<section id="programs" class="programs-section">
+  <div class="section-header">
+    <div class="section-tag">Our Programmes</div>
+    <h2 class="section-title" style="color:var(--white)">Academic <em>Programmes</em></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="programs-grid">
+    <div class="program-card">
+      <div class="program-img">
+        <img src="https://images.unsplash.com/photo-1555009393-f20bdb245c4d?w=600&q=80" alt="Undergraduate – Arts">
+        <div class="program-img-overlay"></div>
+      </div>
+      <div class="program-body">
+        <div class="program-level">Undergraduate – Arts</div>
+        <h3>B.A. English, Tamil &amp; History</h3>
+        <p>Literature, language and humanities programmes that build communication, critical thinking and cultural awareness.</p>
+        <div class="program-footer">
+          <span class="program-age">3 Years · B.A.</span>
+          <span class="program-arrow">→</span>
+        </div>
+      </div>
+    </div>
+    <div class="program-card">
+      <div class="program-img">
+        <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=600&q=80" alt="Undergraduate – Science">
+        <div class="program-img-overlay"></div>
+      </div>
+      <div class="program-body">
+        <div class="program-level">Undergraduate – Science</div>
+        <h3>B.Sc. Maths, Physics &amp; Chemistry</h3>
+        <p>Lab-intensive science degrees with projects, internships and strong foundations for higher studies.</p>
+        <div class="program-footer">
+          <span class="program-age">3 Years · B.Sc.</span>
+          <span class="program-arrow">→</span>
+        </div>
+      </div>
+    </div>
+    <div class="program-card">
+      <div class="program-img">
+        <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=600&q=80" alt="Computer Science">
+        <div class="program-img-overlay"></div>
+      </div>
+      <div class="program-body">
+        <div class="program-level">Computer Science</div>
+        <h3>B.Sc. / BCA Computer Science &amp; AI</h3>
+        <p>Programming, data science, AI and cybersecurity with industry-linked training and certifications.</p>
+        <div class="program-footer">
+          <span class="program-age">3 Years · B.Sc. / BCA</span>
+          <span class="program-arrow">→</span>
+        </div>
+      </div>
+    </div>
+    <div class="program-card">
+      <div class="program-img">
+        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&q=80" alt="Commerce &amp; Management">
+        <div class="program-img-overlay"></div>
+      </div>
+      <div class="program-body">
+        <div class="program-level">Commerce &amp; Management</div>
+        <h3>B.Com, B.Com (CA) &amp; BBA</h3>
+        <p>Accounting, finance, taxation and business management with professional-body coaching.</p>
+        <div class="program-footer">
+          <span class="program-age">3 Years · B.Com / BBA</span>
+          <span class="program-arrow">→</span>
+        </div>
+      </div>
+    </div>
+    <div class="program-card">
+      <div class="program-img">
+        <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=600&q=80" alt="Postgraduate">
+        <div class="program-img-overlay"></div>
+      </div>
+      <div class="program-body">
+        <div class="program-level">Postgraduate</div>
+        <h3>M.A., M.Sc., M.Com &amp; MCA</h3>
+        <p>Advanced specialisation with dissertation work, seminars and guidance for NET / SET and civil services.</p>
+        <div class="program-footer">
+          <span class="program-age">2 Years · PG</span>
+          <span class="program-arrow">→</span>
+        </div>
+      </div>
+    </div>
+    <div class="program-card">
+      <div class="program-img">
+        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&q=80" alt="Research">
+        <div class="program-img-overlay"></div>
+      </div>
+      <div class="program-body">
+        <div class="program-level">Research</div>
+        <h3>M.Phil. &amp; Ph.D. Programmes</h3>
+        <p>Supervised research in recognised departments with library, lab and publication support.</p>
+        <div class="program-footer">
+          <span class="program-age">Full / Part Time</span>
+          <span class="program-arrow">→</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FACILITIES -->
+<section id="facilities" class="facilities-section">
+  <div class="section-header">
+    <div class="section-tag">Our Campus</div>
+    <h2 class="section-title">World-Class <em>Facilities</em></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="facilities-bento">
+    <div class="fac-card">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=80" alt="Library">
+      <div class="fac-overlay">
+        <div class="fac-icon">📚</div>
+        <h3>Central Library</h3>
+        <p>40,000+ titles, e-journals, and reading halls for every department</p>
+      </div>
+    </div>
+    <div class="fac-card">
+      <img src="https://images.unsplash.com/photo-1585974738771-84483dd9f89f?w=600&q=80" alt="Science Lab">
+      <div class="fac-overlay">
+        <div class="fac-icon">🔬</div>
+        <h3>Science Laboratories</h3>
+        <p>Well-equipped Physics, Chemistry, Botany &amp; Zoology labs</p>
+      </div>
+    </div>
+    <div class="fac-card">
+      <img src="https://images.unsplash.com/photo-1535982330050-f1c2fb79ff78?w=600&q=80" alt="Computer Lab">
+      <div class="fac-overlay">
+        <div class="fac-icon">💻</div>
+        <h3>Computer & AI Lab</h3>
+        <p>High-speed internet, 150+ systems, AI and coding zones</p>
+      </div>
+    </div>
+    <div class="fac-card">
+      <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=900&q=80" alt="Sports">
+      <div class="fac-overlay">
+        <div class="fac-icon">⚽</div>
+        <h3>Sports Complex</h3>
+        <p>Cricket ground, football field, courts &amp; indoor sports hall</p>
+      </div>
+    </div>
+    <div class="fac-card">
+      <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=600&q=80" alt="Auditorium">
+      <div class="fac-overlay">
+        <div class="fac-icon">🎭</div>
+        <h3>Performing Arts & Auditorium</h3>
+        <p>1000-seat auditorium with professional stage and AV facilities</p>
+      </div>
+    </div>
+    <div class="fac-card">
+      <img src="https://images.unsplash.com/photo-1567515004624-219c11d31f2e?w=600&q=80" alt="Cafeteria">
+      <div class="fac-overlay">
+        <div class="fac-icon">🍽️</div>
+        <h3>Smart Cafeteria</h3>
+        <p>Hygienic, affordable meals with cashless payment</p>
+      </div>
+    </div>
+    <div class="fac-card">
+      <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=600&q=80" alt="Classrooms">
+      <div class="fac-overlay">
+        <div class="fac-icon">🖥️</div>
+        <h3>Smart Classrooms</h3>
+        <p>Smart boards and digital learning tools in every classroom</p>
+      </div>
+    </div>
+    <div class="fac-card">
+      <img src="medic.png"Medical">
+      <div class="fac-overlay">
+        <div class="fac-icon">🏥</div>
+        <h3>Health &amp; Wellness Centre</h3>
+        <p>On-campus medical room with nurse and counselling support</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section class="achievements-section">
+  <div class="section-header">
+    <div class="section-tag">Our Track Record</div>
+    <h2 class="section-title">Achievements & <em>Milestones</em></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="achiev-grid">
+    <div class="achiev-card">
+      <div class="achiev-num">98<span>%</span></div>
+      <h4>University Pass Rate</h4>
+      <p>Consistent excellence in university examinations year after year</p>
+    </div>
+    <div class="achiev-card">
+      <div class="achiev-num">3000<span>+</span></div>
+      <h4>Students Enrolled</h4>
+      <p>Growing community of learners across UG, PG and research programmes</p>
+    </div>
+    <div class="achiev-card">
+      <div class="achiev-num">50<span>+</span></div>
+      <h4>Awards Won</h4>
+      <p>University ranks, state and national awards in academics, sports and arts</p>
+    </div>
+    <div class="achiev-card">
+      <div class="achiev-num">150<span>+</span></div>
+      <h4>Expert Faculty</h4>
+      <p>Qualified professors, many with Ph.D., averaging 12+ years of experience</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section">
+  <div class="section-header">
+    <div class="section-tag">Life at Absar College</div>
+    <h2 class="section-title" style="color:var(--white)">Campus <em>Gallery</em></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="gallery-scroll">
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=600&q=80" alt="Students">
+      <div class="gallery-item-overlay">🔍</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1544717305-996b815c338c?w=500&q=80" alt="Classroom">
+      <div class="gallery-item-overlay">🔍</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=600&q=80" alt="Sports">
+      <div class="gallery-item-overlay">🔍</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=500&q=80" alt="Computer Lab">
+      <div class="gallery-item-overlay">🔍</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=600&q=80" alt="Annual Day">
+      <div class="gallery-item-overlay">🔍</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=500&q=80" alt="Science">
+      <div class="gallery-item-overlay">🔍</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=600&q=80" alt="Auditorium">
+      <div class="gallery-item-overlay">🔍</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1555009393-f20bdb245c4d?w=500&q=80" alt="Kids">
+      <div class="gallery-item-overlay">🔍</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=600&q=80" alt="Lab">
+      <div class="gallery-item-overlay">🔍</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section">
+  <div class="section-header">
+    <div class="section-tag">Parent & Alumni Voices</div>
+    <h2 class="section-title">What They <em>Say</em></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testi-card">
+      <p class="testi-text">Absar College has truly transformed my son's outlook on higher education. The professors are mentors who genuinely care about every student's growth. His confidence and university results speak for themselves.</p>
+      <div class="testi-author">
+        <div class="testi-avatar"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&q=80" alt="Parent"></div>
+        <div>
+          <div class="testi-stars">★★★★★</div>
+          <div class="testi-name">Fatima Begum</div>
+          <div class="testi-role">Parent – B.Sc. Student</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <p class="testi-text">The STEM program at Absar College is outstanding. My daughter developed a passion for coding and robotics here. She recently won the State-Level Science Olympiad — something we wouldn't have imagined before joining this college!</p>
+      <div class="testi-author">
+        <div class="testi-avatar"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80" alt="Parent"></div>
+        <div>
+          <div class="testi-stars">★★★★★</div>
+          <div class="testi-name">Mohamed Rashid</div>
+          <div class="testi-role">Parent – BCA Student</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <p class="testi-text">As an alumnus, I can confidently say that Absar College gave me the foundation to pursue medicine. The discipline, the values, and the academic rigour I gained here have been invaluable. I am proud to be a Absar College of Arts and Science graduate!</p>
+      <div class="testi-author">
+        <div class="testi-avatar"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&q=80" alt="Alumna"></div>
+        <div>
+          <div class="testi-stars">★★★★★</div>
+          <div class="testi-name">Ayesha Noor</div>
+          <div class="testi-role">Alumna – Batch of 2019, M.Sc. Biotechnology</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FACULTY -->
+<section id="faculty" class="faculty-section">
+  <div class="section-header">
+    <div class="section-tag">Meet Our Team</div>
+    <h2 class="section-title">Our Distinguished <em>Faculty</em></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="faculty-grid">
+    <div class="faculty-card">
+      <div class="faculty-img">
+        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80" alt="Principal">
+      </div>
+      <div class="faculty-info">
+        <h3>Dr. Saleem Ahmed</h3>
+        <div class="faculty-subject">Principal</div>
+        <div class="faculty-exp">M.A., Ph.D · 28 years experience</div>
+      </div>
+    </div>
+    <div class="faculty-card">
+      <div class="faculty-img">
+        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80" alt="VP">
+      </div>
+      <div class="faculty-info">
+        <h3>Mrs. Zeynab Farooq</h3>
+        <div class="faculty-subject">Vice-Principal (Academics)</div>
+        <div class="faculty-exp">M.Sc (Maths), M.Phil, Ph.D · 20 years experience</div>
+      </div>
+    </div>
+    <div class="faculty-card">
+      <div class="faculty-img">
+        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&q=80" alt="Science HOD">
+      </div>
+      <div class="faculty-info">
+        <h3>Mr. Prakash Raj</h3>
+        <div class="faculty-subject">HOD – Science &amp; Computer Science</div>
+        <div class="faculty-exp">M.Sc Physics, M.Phil, Ph.D · 15 years experience</div>
+      </div>
+    </div>
+    <div class="faculty-card">
+      <div class="faculty-img">
+        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&q=80" alt="Arts">
+      </div>
+      <div class="faculty-info">
+        <h3>Ms. Priya Kaur</h3>
+        <div class="faculty-subject">HOD – Arts &amp; Humanities</div>
+        <div class="faculty-exp">M.A. English, M.Phil, Ph.D · 12 years experience</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADMISSION -->
+<section id="admission" class="admission-section">
+  <div class="admission-grid">
+    <div class="admission-content">
+      <div class="section-tag">Admissions 2026–27</div>
+      <h2 class="section-title">Begin Your Degree<br><em>Journey</em> With Us</h2>
+      <div class="section-line" style="margin-left:0"></div>
+      <p>We warmly invite students to join the Absar College of Arts and Science community. Our admissions process is simple, transparent and welcoming for all.</p>
+      <div class="steps-list">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div><h4>Submit Online Application</h4><p>Fill in the enquiry form with your details and preferred course</p></div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div><h4>Document Verification</h4><p>Submit mark sheets, transfer certificate, community certificate and photographs</p></div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div><h4>Merit Listing &amp; Counselling</h4><p>Admission based on qualifying marks / entrance for selected PG courses</p></div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">4</div>
+          <div><h4>Admission Confirmation</h4><p>Fee payment and issuance of admission letter — Welcome to Absar College!</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="admission-form-box">
+      <div class="form-title">Enquiry Form</div>
+      <div class="form-row">
+        <div class="form-group"><label>Student Name</label><input type="text" placeholder="Full Name"></div>
+        <div class="form-group"><label>Parent / Guardian Name</label><input type="text" placeholder="Full Name"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Contact Number</label><input type="tel" placeholder="+91 XXXXXXXXXX"></div>
+        <div class="form-group"><label>Email Address</label><input type="email" placeholder="email@example.com"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Course Applying For</label>
+          <select>
+            <option>Select Course</option>
+            <option>B.A. English</option><option>B.A. Tamil</option><option>B.A. History</option>
+            <option>B.Sc. Mathematics</option><option>B.Sc. Physics</option><option>B.Sc. Chemistry</option>
+            <option>B.Sc. Computer Science</option><option>BCA</option><option>B.Com</option><option>BBA</option>
+            <option>M.A. English</option><option>M.Sc. Mathematics</option><option>M.Com</option><option>MCA</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Academic Year</label>
+          <select><option>2026 – 2027</option><option>2027 – 2028</option></select>
+        </div>
+      </div>
+      <div class="form-group"><label>Message / Special Requirements (optional)</label><input type="text" placeholder="Any specific queries or requirements..."></div>
+      <button class="btn-form" onclick="alert('Thank you! Our admissions team will contact you within 24 hours.')">Submit Enquiry →</button>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS & EVENTS -->
+<section id="news" class="news-section">
+  <div class="section-header">
+    <div class="section-tag">Stay Updated</div>
+    <h2 class="section-title">News & <em>Events</em></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="news-grid">
+    <div class="news-card">
+      <div class="news-img">
+        <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=900&q=80" alt="Annual Day">
+      </div>
+      <div class="news-body">
+        <div class="news-tag">Event</div>
+        <h3>College Day 2026 Celebrated with Grand Performances</h3>
+        <p>Students showcased exceptional talent in dance, drama, music and cultural programmes at the much-awaited College Day held in our 1000-seat auditorium.</p>
+        <div class="news-date">📅 April 15, 2026</div>
+      </div>
+    </div>
+    <div class="news-card">
+      <div class="news-img">
+        <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=600&q=80" alt="Science Fair">
+      </div>
+      <div class="news-body">
+        <div class="news-tag">Achievement</div>
+        <h3>Absar College Students Win State-Level Science Meet</h3>
+        <p>Our team clinched first prize at the Tamil Nadu inter-collegiate science meet.</p>
+        <div class="news-date">📅 March 28, 2026</div>
+      </div>
+    </div>
+    <div class="news-card">
+      <div class="news-img">
+        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&q=80" alt="Robotics Lab">
+      </div>
+      <div class="news-body">
+        <div class="news-tag">New Facility</div>
+        <h3>New Computer Science &amp; AI Lab Inaugurated</h3>
+        <p>A modern computing and AI lab opened, giving students hands-on exposure to cutting-edge technology.</p>
+        <div class="news-date">📅 March 10, 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="section-header">
+    <div class="section-tag">Get In Touch</div>
+    <h2 class="section-title">Visit or <em>Contact</em> Us</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h2>We'd Love to<br>Hear From You</h2>
+      <ul class="contact-list" style="margin-top:28px;">
+        <li>
+          <div class="c-icon">📍</div>
+          <div>
+            <div class="c-label">Address</div>
+            <div class="c-value">Absar College of Arts and Science,<br>Anna Nagar Main Road, Ramanathapuram – 625 020,<br>Tamil Nadu, India</div>
+          </div>
+        </li>
+        <li>
+          <div class="c-icon">📞</div>
+          <div>
+            <div class="c-label">Phone</div>
+            <div class="c-value">+91 452 234 5678 &nbsp;|&nbsp; +91 98765 43210</div>
+          </div>
+        </li>
+        <li>
+          <div class="c-icon">✉️</div>
+          <div>
+            <div class="c-label">Email</div>
+            <div class="c-value">info@absarcollege.edu.in &nbsp;|&nbsp; admissions@absarcollege.edu.in</div>
+          </div>
+        </li>
+        <li>
+          <div class="c-icon">🕐</div>
+          <div>
+            <div class="c-label">College Hours</div>
+            <div class="c-value">Mon – Fri: 9:00 AM – 4:30 PM<br>Saturday: 9:00 AM – 1:00 PM (Admin Office)</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <div class="map-box">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d125779.79887286556!2d77.87671095!3d9.9258764!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b00c582b1189633%3A0xdc955b7264f63741!2sMadurai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1699900000000!5m2!1sen!2sin"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <div class="footer-logo-icon" style="background:none;overflow:hidden;"><img src="data:image/jpeg;base64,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" alt="Logo" style="width:46px;height:46px;object-fit:contain;border-radius:50%;"></div>
+        <h3>Absar College<br>of Arts and Science</h3>
+      </div>
+      <p>A premier arts and science college in Ramanathapuram dedicated to academic excellence, research and the development of future-ready graduates since 2006.</p>
+      <div class="footer-social">
+        <a class="social-btn" href="#">f</a>
+        <a class="social-btn" href="#">in</a>
+        <a class="social-btn" href="#">📸</a>
+        <a class="social-btn" href="#">▶</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul class="footer-links">
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#programs">Academic Programmes</a></li>
+        <li><a href="#facilities">Facilities</a></li>
+        <li><a href="#faculty">Our Faculty</a></li>
+        <li><a href="#admission">Admissions</a></li>
+        <li><a href="#news">News & Events</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Academics</h4>
+      <ul class="footer-links">
+        <li><a href="#">Syllabus &amp; Curriculum</a></li>
+        <li><a href="#">Examination Results</a></li>
+        <li><a href="#">Student Portal</a></li>
+        <li><a href="#">Academic Calendar</a></li>
+        <li><a href="#">Research &amp; Innovation</a></li>
+        <li><a href="#">Scholarships</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul class="footer-links">
+        <li><a href="#">Parent Portal</a></li>
+        <li><a href="#">Fee Structure</a></li>
+        <li><a href="#">Bus Routes</a></li>
+        <li><a href="#">Grievance Cell</a></li>
+        <li><a href="#">RTI Disclosures</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Absar College of Arts and Science. All rights reserved.</span>
+    <span>Approved by UGC · Affiliated to Affiliating University · <a href="#">Privacy Policy</a> · <a href="#">Terms of Use</a></span>
+  </div>
+</footer>
+
+<a href="#" id="scrollUp">↑</a>
+
+<script>
+
+  // ── LANDING OVERLAY JS ──
+  (function() {
+    // Create floating particles
+    const container = document.getElementById('lo-particles');
+    for (let i = 0; i < 22; i++) {
+      const p = document.createElement('div');
+      p.className = 'lo-particle';
+      const size = Math.random() * 60 + 20;
+      p.style.cssText = `
+        width: ${size}px;
+        height: ${size}px;
+        left: ${Math.random() * 100}%;
+        animation-duration: ${Math.random() * 8 + 6}s;
+        animation-delay: ${Math.random() * 4}s;
+        opacity: ${Math.random() * 0.5 + 0.1};
+      `;
+      container.appendChild(p);
+    }
+
+    // Add sparkles
+    const overlay = document.getElementById('landing-overlay');
+    for (let i = 0; i < 15; i++) {
+      const s = document.createElement('div');
+      s.className = 'lo-sparkle';
+      s.style.cssText = `
+        left: ${Math.random() * 100}%;
+        top: ${Math.random() * 100}%;
+        animation-duration: ${Math.random() * 2 + 1.5}s;
+        animation-delay: ${Math.random() * 3}s;
+        width: ${Math.random() * 5 + 2}px;
+        height: ${Math.random() * 5 + 2}px;
+      `;
+      overlay.appendChild(s);
+    }
+
+    // Dismiss overlay after animation completes
+    setTimeout(function() {
+      const o = document.getElementById('landing-overlay');
+      if (o) {
+        o.classList.add('hidden');
+        setTimeout(() => o.remove(), 800);
+      }
+    }, 4200);
+  })();
+
+  // Scroll up button
+  window.addEventListener('scroll', () => {
+    const btn = document.getElementById('scrollUp');
+    btn.style.display = window.scrollY > 400 ? 'flex' : 'none';
+  });
+  document.getElementById('scrollUp').style.display = 'none';
+
+  // ── RICH SCROLL REVEAL SYSTEM ──
+  const EASING = 'cubic-bezier(0.22, 1, 0.36, 1)';
+  const DUR = '0.75s';
+
+  const revealGroups = [
+    { sel: '.program-card',      from: 'translateY(48px)',              delay: true },
+    { sel: '.fac-card',          from: 'translateY(44px)',              delay: true },
+    { sel: '.achiev-card',       from: 'translateY(40px) scale(0.94)',  delay: true },
+    { sel: '.testi-card',        from: 'translateY(44px)',              delay: true },
+    { sel: '.faculty-card',      from: 'translateY(44px)',              delay: true },
+    { sel: '.news-card',         from: 'translateY(44px)',              delay: true },
+    { sel: '.section-header',    from: 'translateY(32px)'                            },
+    { sel: '.about-images',      from: 'translateX(-52px)'                           },
+    { sel: '.about-content',     from: 'translateX(52px)'                            },
+    { sel: '.about-badge-float', from: 'translateY(28px) scale(0.9)', extraDelay: 0.35 },
+    { sel: '.value-item',        from: 'translateY(24px)',              delay: true },
+    { sel: '.ticker-wrap',       from: 'translateY(20px)'                            },
+    { sel: '.cbse-strip',        from: 'translateY(16px)'                            },
+    { sel: '.admission-content', from: 'translateX(-48px)'                          },
+    { sel: '.admission-form-box',from: 'translateX(48px)'                           },
+    { sel: '.step-item',         from: 'translateX(-28px)',             delay: true },
+    { sel: '.contact-info',      from: 'translateX(-48px)'                          },
+    { sel: '.map-box',           from: 'translateX(48px)'                           },
+    { sel: '.contact-list li',   from: 'translateX(-24px)',            delay: true },
+    { sel: '.footer-brand',      from: 'translateY(32px)'                           },
+    { sel: '.footer-col',        from: 'translateY(32px)',              delay: true },
+    { sel: '.gallery-scroll',    from: 'translateY(36px)'                           },
+    { sel: '.stat-item',         from: 'translateY(20px)',              delay: true },
+  ];
+
+  function getSiblingIndex(el) {
+    return el.parentElement ? Array.from(el.parentElement.children).indexOf(el) : 0;
+  }
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'none';
+      io.unobserve(entry.target);
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -36px 0px' });
+
+  revealGroups.forEach(({ sel, from, delay, extraDelay }) => {
+    document.querySelectorAll(sel).forEach((el) => {
+      if (el.closest('.hero')) return;
+      const base = extraDelay || 0;
+      const stagger = delay ? getSiblingIndex(el) * 0.09 : 0;
+      const td = base + stagger;
+      el.style.opacity = '0';
+      el.style.transform = from;
+      el.style.transition = `opacity ${DUR} ${EASING} ${td}s, transform ${DUR} ${EASING} ${td}s`;
+      io.observe(el);
+    });
+  });
+
+  // Number counter animation
+  function animateCounter(el) {
+    const original = el.textContent;
+    const num = parseInt(original.replace(/\D/g, ''));
+    const suffix = original.replace(/[0-9]/g, '');
+    if (!num) return;
+    let start = null;
+    const dur = 1600;
+    function step(ts) {
+      if (!start) start = ts;
+      const p = Math.min((ts - start) / dur, 1);
+      const ease = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.floor(ease * num) + suffix;
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  const counterIO = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateCounter(entry.target);
+        counterIO.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('.achiev-num, .stat-num').forEach(el => counterIO.observe(el));
+
+  // Subtle parallax on hero bg
+  const heroBg = document.querySelector('.hero-bg');
+  if (heroBg) {
+    window.addEventListener('scroll', () => {
+      heroBg.style.transform = 'translateY(' + (window.scrollY * 0.28) + 'px)';
+    }, { passive: true });
+  }
+</script>
+
+</body>
+</html>
